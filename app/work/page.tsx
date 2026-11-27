@@ -1,9 +1,10 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { workItems } from "@/data/work";
 import { siteConfig } from "@/data/site";
 import { buildWhatsAppUrl } from "@/lib/utils";
-import { MessageCircle, ExternalLink } from "lucide-react";
+import { MessageCircle, ArrowRight } from "lucide-react";
 
 export const metadata = {
   title: "Work & Portfolio | Alpha Techs",
@@ -40,22 +41,35 @@ export default function WorkPage() {
             <div>
               {/* Media Container */}
               <div className="relative aspect-[16/10] bg-surface-elevated overflow-hidden border-b border-border-subtle">
-                <Image
-                  src={item.thumbnail}
-                  alt={item.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-canvas/80 backdrop-blur-md text-[11px] font-mono text-cyan-glow border border-border-subtle uppercase">
+                {item.videoUrl ? (
+                  <video
+                    src={item.videoUrl}
+                    poster={item.thumbnail}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <Image
+                    src={item.thumbnail}
+                    alt={item.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                )}
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-canvas/80 backdrop-blur-md text-[11px] font-mono text-cyan-glow border border-border-subtle uppercase pointer-events-none">
                   {item.serviceSlug === "ai-reels" ? "AI Reel" : "Website"}
                 </span>
               </div>
 
               {/* Body */}
               <div className="p-6 space-y-3">
-                <h2 className="text-lg font-bold text-white group-hover:text-primary transition-colors">
-                  {item.title}
-                </h2>
+                <Link href={`/work/${item.id}`} className="block">
+                  <h2 className="text-lg font-bold text-white group-hover:text-primary transition-colors">
+                    {item.title}
+                  </h2>
+                </Link>
                 {item.result && (
                   <p className="text-xs text-text-secondary leading-relaxed">
                     {item.result}
@@ -75,7 +89,7 @@ export default function WorkPage() {
             </div>
 
             {/* Action */}
-            <div className="p-6 pt-0 border-t border-border-subtle/50 mt-4 flex items-center justify-between">
+            <div className="p-6 pt-4 border-t border-border-subtle/50 mt-4 flex items-center justify-between">
               <a
                 href={whatsappUrl}
                 target="_blank"
@@ -85,12 +99,13 @@ export default function WorkPage() {
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>Want work like this?</span>
               </a>
-              {item.demoUrl && (
-                <span className="text-xs text-text-muted font-mono inline-flex items-center gap-1">
-                  Demo
-                  <ExternalLink className="w-3 h-3" />
-                </span>
-              )}
+              <Link
+                href={`/work/${item.id}`}
+                className="text-xs text-text-secondary hover:text-white font-mono inline-flex items-center gap-1 transition-colors"
+              >
+                <span>View</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
             </div>
           </div>
         ))}
